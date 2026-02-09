@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedIn Email Scraper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>LinkedIn Email Scraper</h1>
+    
+    <div class="search-section">
+      <label for="searchInput">Search for LinkedIn Posts:</label>
+      <input type="text" id="searchInput" placeholder="Enter search keywords...">
+      
+      <label for="timeFilter">Filter by time:</label>
+      <select id="timeFilter">
+        <option value="anytime">Any time</option>
+        <option value="24h">Last 24 hours</option>
+        <option value="2d">Last 2 days</option>
+        <option value="3d">Last 3 days</option>
+        <option value="7d">Last 7 days</option>
+      </select>
+      
+      <div class="auto-scroll-section">
+        <label class="checkbox-label">
+          <input type="checkbox" id="autoScrollToggle">
+          <span>Enable Auto-Scroll</span>
+        </label>
+        <div class="auto-scroll-info">
+          <small>Automatically scrolls and expands posts</small>
+        </div>
+      </div>
+      
+      <button id="searchBtn">Search & Start Scraping</button>
+    </div>
+
+    <div class="status-section">
+      <p id="status">Enter a search term to begin</p>
+    </div>
+
+    <div class="results-section">
+      <div class="header">
+        <h2>Captured Emails (<span id="emailCount">0</span>)</h2>
+        <div class="actions">
+          <button id="clearBtn">Clear All</button>
+          <button id="exportBtn">Export CSV</button>
+          <button id="copyBtn">Copy All</button>
+        </div>
+      </div>
+      
+      <div id="emailList" class="email-list">
+        <p class="placeholder">No emails captured yet. Start scrolling through posts!</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="stopBtn" disabled>Stop Scraping</button>
+      <button id="stopScrollBtn" class="stop-scroll-btn" style="display: none;">Stop Auto-Scroll</button>
+    </div>
+
+    <div class="auto-scroll-status" id="autoScrollStatus" style="display: none;">
+      <div class="status-indicator">
+        <span class="pulse-dot"></span>
+        <span>Auto-scrolling in progress...</span>
+      </div>
+    </div>
+
+    <div class="info">
+      <p><strong>How to use:</strong></p>
+      <ol>
+        <li>Make sure you're on LinkedIn</li>
+        <li>Enter your search keywords</li>
+        <li>Click "Search & Start Scraping"</li>
+        <li>Scroll through the posts - emails will be captured automatically</li>
+        <li>Export or copy the results when done</li>
+      </ol>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
